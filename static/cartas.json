@@ -1,10 +1,18 @@
 {
   "meta": {
     "titulo": "El Niño Cojín",
-    "subtitulo": "Sobrevive a la Navidad en Jerez sin quitarte la bata",
-    "version": "v0.2",
+    "subtitulo": "Sobrevive a la Navidad sin quitarte la bata",
+    "version": "v0.3",
     "boton_jugar": "Entrar al sofá",
-    "easter_egg": "Encontraste el cojín oculto. Cómo pega ahora una Cruzcampo fresquita (es broma, tienes 15 años). Feliz amigo invisible, Carlos."
+    "easter_egg": "Encontraste el cojín oculto. Feliz amigo invisible, Carlos.",
+    "intro": [
+      "En un universo muy cercano...",
+      "Preparado con su bata, su manta y su tablet...",
+      "Se dispone a enfrentar multitud de peligros y mandados que amenazan su paz y tranquilidad...",
+      "Él es..."
+    ],
+    "texto_skip": "Saltar intro",
+    "boton_ver_intro": "Ver intro"
   },
   "barras": [
     {
