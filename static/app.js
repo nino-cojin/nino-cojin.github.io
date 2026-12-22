@@ -15,7 +15,7 @@
     const UMBRAL_PREVIEW_PX = 20;      // Píxeles arrastrados para mostrar vista previa
     const ROTACION_MAX_GRADOS = 12;    // Inclinación máxima de la carta al arrastrar
     const DURACION_SALIDA_MS = 300;    // Tiempo de la animación de salida lateral
-    const DURACION_FEEDBACK_MS = 1800; // Tiempo del mensaje breve entre cartas
+    const DURACION_FEEDBACK_MS = 3800; // Tiempo del mensaje breve entre cartas
     const CLICKS_EASTER_EGG = 5;       // Pulsaciones seguidas en el título
     const VENTANA_EASTER_MS = 2000;    // Tiempo máximo entre pulsaciones del easter egg
     const SECUENCIA_KONAMI = [
