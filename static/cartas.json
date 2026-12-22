@@ -1,153 +1,364 @@
 {
-    "meta": {
-        "titulo": "El Niño Cojín",
-        "subtitulo": "Sobrevive a la Navidad sin quitarte la bata",
-        "version": "v1.0",
-        "boton_jugar": "Entrar al sofá",
-        "easter_egg": "Encontraste el cojín oculto. Feliz amigo invisible, Carlos."
+  "meta": {
+    "titulo": "El Niño Cojín",
+    "subtitulo": "Sobrevive a la Navidad en Jerez sin quitarte la bata",
+    "version": "v0.1",
+    "boton_jugar": "Entrar al sofá",
+    "easter_egg": "Encontraste el cojín oculto. Cómo pega ahora una Cruzcampo fresquita (es broma, tienes 15 años). Feliz amigo invisible, Carlos."
+  },
+  "barras": [
+    {
+      "id": "cunadismo",
+      "nombre": "Cuñadismo",
+      "icono": "😎",
+      "imagen": "img/barra_cunadismo.webp",
+      "valor_inicial": 50
     },
-    "barras": [
-        {
-            "id": "cunadismo",
-            "nombre": "Cuñadismo",
-            "icono": "😎",
-            "imagen": "static/img/icono_cunadismo.webp",
-            "valor_inicial": 50
-        },
-        {
-            "id": "bata",
-            "nombre": "Energía de Bata",
-            "icono": "🛋️",
-            "imagen": "static/img/icono_bata.webp",
-            "valor_inicial": 50
-        },
-        {
-            "id": "paciencia",
-            "nombre": "Paciencia Familiar",
-            "icono": "🧘",
-            "imagen": "static/img/icono_paciencia.webp",
-            "valor_inicial": 50
-        }
-    ],
-    "personajes": {
-        "madre": {
-            "nombre": "Tu madre",
-            "subtitulo": "Administradora del sistema",
-            "imagen": "static/img/madre.webp",
-            "emoji_fallback": "👩",
-            "color": "#e07a5f"
-        },
-        "tio": {
-            "nombre": "Tío experto",
-            "subtitulo": "Ingeniero de barra de bar",
-            "imagen": "static/img/tio.webp",
-            "emoji_fallback": "🧔",
-            "color": "#3d85c6"
-        }
+    {
+      "id": "bata",
+      "nombre": "Energía de Bata",
+      "icono": "🛋️",
+      "imagen": "img/barra_bata.webp",
+      "valor_inicial": 50
     },
-    "cartas": [
-        {
-            "id": "poner_mesa",
-            "personaje": "madre",
-            "pregunta": "Carlos, levántate un momento a poner la mesa.",
-            "en_mazo": true,
-            "izq": {
-                "texto": "Ahora voy",
-                "operacion": {
-                    "bata": -20,
-                    "paciencia": 15
-                }
-            },
-            "drcha": {
-                "texto": "Estoy compilando",
-                "operacion": {
-                    "cunadismo": 15,
-                    "bata": 10,
-                    "paciencia": -20
-                },
-                "feedback": "Nadie en la cocina se ha creído que estés compilando."
-            }
-        },
-        {
-            "id": "web_amazon_1",
-            "personaje": "tio",
-            "pregunta": "Esto de las páginas web es fácil, ¿no? En un rato te haces otro Amazon.",
-            "en_mazo": true,
-            "izq": {
-                "texto": "Con dos <div> lo hago",
-                "operacion": {
-                    "cunadismo": 20,
-                    "paciencia": 10
-                },
-                "siguiente": "web_amazon_2",
-                "retraso": 2
-            },
-            "drcha": {
-                "texto": "Lleva mucho trabajo",
-                "operacion": {
-                    "cunadismo": -15,
-                    "bata": -10
-                }
-            }
-        },
-        {
-            "id": "web_amazon_2",
-            "personaje": "tio",
-            "pregunta": "Oye, ¿qué pasa con mi Amazon? Me dijiste que eran dos líneas.",
-            "en_mazo": false,
-            "izq": {
-                "texto": "Es cosa de servidores",
-                "operacion": {
-                    "cunadismo": 20,
-                    "paciencia": -15
-                }
-            },
-            "drcha": {
-                "texto": "Dame 50 € de hosting",
-                "operacion": {
-                    "cunadismo": 10,
-                    "bata": 10,
-                    "paciencia": -20
-                }
-            }
-        }
-    ],
-    "finales": {
-        "cunadismo_0": {
-            "titulo": "Desterrado de la sobremesa",
-            "texto": "Te quedaste sin argumentos y acabaste sentado en la mesa de los niños.",
-            "imagen": "img/final_cunadismo_0.webp",
-            "emoji_fallback": "🍼"
-        },
-        "cunadismo_100": {
-            "titulo": "Cortocircuito de barra de bar",
-            "texto": "Intentaste optimizar el horno con JavaScript y saltó la luz de toda la calle.",
-            "imagen": "img/final_cunadismo_100.webp",
-            "emoji_fallback": "⚡"
-        },
-        "bata_0": {
-            "titulo": "Expulsado del sofá",
-            "texto": "Has caminado demasiado. Pierdes oficialmente el carné de Niño Cojín.",
-            "imagen": "img/final_bata_0.webp",
-            "emoji_fallback": "🚶"
-        },
-        "bata_100": {
-            "titulo": "Tapicería oficial",
-            "texto": "Te has fusionado con el sofá y ya figuras en el catálogo de muebles.",
-            "imagen": "img/final_bata_100.webp",
-            "emoji_fallback": "🛋️"
-        },
-        "paciencia_0": {
-            "titulo": "Misión: a por el pan",
-            "texto": "Agotaste la paciencia familiar. Te toca bajar a la calle… y sin bata.",
-            "imagen": "img/final_paciencia_0.webp",
-            "emoji_fallback": "🥖"
-        },
-        "paciencia_100": {
-            "titulo": "El informático oficial",
-            "texto": "Caíste demasiado bien: te toca arreglar la impresora y el router de todos los tíos.",
-            "imagen": "img/final_paciencia_100.webp",
-            "emoji_fallback": "🖨️"
-        }
+    {
+      "id": "paciencia",
+      "nombre": "Paciencia Familiar",
+      "icono": "🧘",
+      "imagen": "img/barra_paciencia.webp",
+      "valor_inicial": 50
     }
+  ],
+  "personajes": {
+    "manuel_jesus": {
+      "nombre": "Manuel Jesús",
+      "subtitulo": "Padre y artista de iconos",
+      "imagen": "img/manuel_jesus.webp",
+      "emoji_fallback": "🎨",
+      "color": "#9e4b2e"
+    },
+    "chiqui": {
+      "nombre": "María Jesús (Chiqui)",
+      "subtitulo": "La jefa de la casa",
+      "imagen": "img/chiqui.webp",
+      "emoji_fallback": "👑",
+      "color": "#d95d39"
+    },
+    "roberto": {
+      "nombre": "Roberto",
+      "subtitulo": "Cuñado informático",
+      "imagen": "img/roberto.webp",
+      "emoji_fallback": "💻",
+      "color": "#2563eb"
+    },
+    "alma": {
+      "nombre": "Alma",
+      "subtitulo": "Sobrina · Comando Nerf",
+      "imagen": "img/alma.webp",
+      "emoji_fallback": "🔫",
+      "color": "#e85d9e"
+    },
+    "rodrigo": {
+      "nombre": "Rodrigo",
+      "subtitulo": "Sobrino en fase beta",
+      "imagen": "img/rodrigo.webp",
+      "emoji_fallback": "🐣",
+      "color": "#9b72cf"
+    },
+    "clara": {
+      "nombre": "Clara",
+      "subtitulo": "Segunda al mando",
+      "imagen": "img/clara.webp",
+      "emoji_fallback": "📋",
+      "color": "#d97706"
+    },
+    "cristina": {
+      "nombre": "Cristina",
+      "subtitulo": "Francotiradora irónica",
+      "imagen": "img/cristina.webp",
+      "emoji_fallback": "😏",
+      "color": "#7c3aed"
+    },
+    "edel": {
+      "nombre": "Edel",
+      "subtitulo": "Directora de roneo",
+      "imagen": "img/edel.webp",
+      "emoji_fallback": "💃",
+      "color": "#c0264c"
+    },
+    "manu": {
+      "nombre": "Manu",
+      "subtitulo": "Zipi del sofá y la plaza",
+      "imagen": "img/manu.webp",
+      "emoji_fallback": "⚽",
+      "color": "#16a34a"
+    },
+    "gines": {
+      "nombre": "Ginés",
+      "subtitulo": "Cuñado de La Isla",
+      "imagen": "img/gines.webp",
+      "emoji_fallback": "🌉",
+      "color": "#0284c7"
+    },
+    "borja": {
+      "nombre": "Borja",
+      "subtitulo": "Cuñado Scout",
+      "imagen": "img/borja.webp",
+      "emoji_fallback": "⚜️",
+      "color": "#2d6a4f"
+    },
+    "carlos_fuertecito": {
+      "nombre": "Carlos Fuertecito",
+      "subtitulo": "Párroco de hierro",
+      "imagen": "img/carlos_fuertecito.webp",
+      "emoji_fallback": "💪",
+      "color": "#7f1d1d"
+    },
+    "ismael": {
+      "nombre": "Ismael",
+      "subtitulo": "Vicario de humor seco",
+      "imagen": "img/ismael.webp",
+      "emoji_fallback": "🦒",
+      "color": "#475569"
+    },
+    "juan_ripi": {
+      "nombre": "Juan Ripi",
+      "subtitulo": "Escolta y peluquero oficial",
+      "imagen": "img/juan_ripi.webp",
+      "emoji_fallback": "✂️",
+      "color": "#0f766e"
+    },
+    "dani": {
+      "nombre": "Dani",
+      "subtitulo": "El primo con tijeras",
+      "imagen": "img/dani.webp",
+      "emoji_fallback": "💈",
+      "color": "#b45309"
+    }
+  },
+  "cartas": [
+    {
+      "id": "homilia_fuertecito",
+      "personaje": "carlos_fuertecito",
+      "pregunta": "Minuto 25 de homilía de Carlos Fuertecito. Brazos de Stallone en el altar y aún va por el segundo punto.",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Soltar un chiste jocoso",
+        "operacion": {
+          "cunadismo": 15,
+          "paciencia": -15
+        },
+        "feedback": "Te mira desde el altar con bíceps de acero. Silencio sepulcral."
+      },
+      "drcha": {
+        "texto": "Pensar en las musarañas",
+        "operacion": {
+          "bata": 15,
+          "cunadismo": -15
+        },
+        "feedback": "Oportunidad cuñadil perdida, pero la cabeza descansa como en el sofá."
+      }
+    },
+    {
+      "id": "rodrigo_ecografia",
+      "personaje": "rodrigo",
+      "pregunta": "...",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Qué ganas de que llegues",
+        "operacion": {
+          "paciencia": 15,
+          "cunadismo": -10
+        },
+        "feedback": "Blanca se ha emocionado. Rodrigo te aprueba desde la beta."
+      },
+      "drcha": {
+        "texto": "Otro pa pagar pensiones",
+        "operacion": {
+          "cunadismo": 20,
+          "paciencia": -15
+        },
+        "feedback": "Comentario cuñao nivel máster antes de que ni nazca."
+      }
+    },
+    {
+      "id": "chiqui_trompeta",
+      "personaje": "chiqui",
+      "pregunta": "Carlos, para ya de hacer la trompeta con la boca desde el sofá y ven a echar un cable en la cocina.",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Otro solo de trompeta",
+        "operacion": {
+          "bata": 15,
+          "cunadismo": 10,
+          "paciencia": -20
+        },
+        "feedback": "Te marcas un «pirirí-pirirí» magistral. La chancla vuela cerca."
+      },
+      "drcha": {
+        "texto": "Ahora voy, mamá",
+        "operacion": {
+          "bata": -20,
+          "paciencia": 15
+        },
+        "feedback": "Te levantas en bata. Chiqui suspira y lo da por bueno."
+      }
+    },
+    {
+      "id": "web_iconos_1",
+      "personaje": "manuel_jesus",
+      "pregunta": "Carlos, ¿cómo va mi web de iconos cristianos? Tu tío pregunta que si acepta Bizum o estampitas.",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Falta centrar un <div>",
+        "operacion": {
+          "cunadismo": 15,
+          "bata": 10,
+          "paciencia": -10
+        },
+        "feedback": "Tu padre asiente muy serio sin tener ni idea de qué es un div."
+      },
+      "drcha": {
+        "texto": "Mañana la subo ya",
+        "operacion": {
+          "paciencia": 15,
+          "bata": -10
+        },
+        "feedback": "Promesa arriesgada. Manuel Jesús ya está imprimiendo tarjetas.",
+        "siguiente": "web_iconos_2",
+        "retraso": 2
+      }
+    },
+    {
+      "id": "web_iconos_2",
+      "personaje": "manuel_jesus",
+      "pregunta": "Dijiste \"mañana\" hace dos turnos. Ya tengo siete encargos de ángeles esperando en el WhatsApp.",
+      "en_mazo": false,
+      "izq": {
+        "texto": "Es cosa del servidor",
+        "operacion": {
+          "cunadismo": 15,
+          "paciencia": -15
+        },
+        "feedback": "Le echas la culpa al servidor y a la nube. Clásico eterno."
+      },
+      "drcha": {
+        "texto": "Subirla ahora mismo",
+        "operacion": {
+          "bata": -15,
+          "paciencia": 20
+        },
+        "feedback": "Un push rápido, un padrenuestro y la tienda por fin carga."
+      }
+    },
+    {
+      "id": "roberto_iptv",
+      "personaje": "roberto",
+      "pregunta": "Se ha caído tu IPTV justo antes del partido. Dime que no la tenías en un servidor de tu cuarto.",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Reinicia el router",
+        "operacion": {
+          "cunadismo": 15,
+          "bata": 10,
+          "paciencia": -15
+        },
+        "feedback": "Técnica ancestral que arregla el 90 % de los problemas."
+      },
+      "drcha": {
+        "texto": "Voy al PC con SSH",
+        "operacion": {
+          "bata": -15,
+          "paciencia": 15,
+          "cunadismo": -5
+        },
+        "feedback": "Te toca soltar la bata dos minutos, pero al menos sabes lo que haces."
+      }
+    },
+    {
+      "id": "clara_recados",
+      "personaje": "clara",
+      "pregunta": "Después de mamá mando yo. Vístete, que tienes que bajar a por hielo para las copas de Navidad.",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Pega una Cruzcampo ahora",
+        "operacion": {
+          "cunadismo": 20,
+          "bata": 10,
+          "paciencia": -20
+        },
+        "feedback": "Clara te recuerda que tienes 15 años y no te libras del hielo."
+      },
+      "drcha": {
+        "texto": "Voy, pero en chanclas",
+        "operacion": {
+          "bata": -15,
+          "paciencia": 15
+        },
+        "feedback": "Por lo menos te has movido. Jerez en diciembre perdona poco."
+      }
+    },
+    {
+      "id": "alma_nerf",
+      "personaje": "alma",
+      "pregunta": "Tito Ca, jugamo al váte de la caca que salta o te pego un tilo con la pihtola Nel.",
+      "en_mazo": true,
+      "izq": {
+        "texto": "Al váter, sin moverme",
+        "operacion": {
+          "bata": 15,
+          "paciencia": 10,
+          "cunadismo": -15
+        },
+        "feedback": "Atrapando cacas de plástico desde el sofá: nivel profesional."
+      },
+      "drcha": {
+        "texto": "Duelo Nerf en el salón",
+        "operacion": {
+          "bata": -20,
+          "paciencia": -15,
+          "cunadismo": 10
+        },
+        "feedback": "Un dardo acaba en el Belén. Chiqui empieza a contar hasta diez."
+      }
+    }
+  ],
+  "finales": {
+    "cunadismo_0": {
+      "titulo": "Retirada del carné de cuñao",
+      "texto": "Sin frases míticas ni chistes malos, Borja te quitó el trono y acabaste cenando en la mesa de los peques con Alma.",
+      "imagen": "img/final_cunadismo_0.webp",
+      "emoji_fallback": "🍼"
+    },
+    "cunadismo_100": {
+      "titulo": "Cortocircuito de barra de bar",
+      "texto": "Soltaste un chiste tan malo mientras arreglabas la IPTV con dos <div> que se fue la luz en medio Jerez.",
+      "imagen": "img/final_cunadismo_100.webp",
+      "emoji_fallback": "⚡"
+    },
+    "bata_0": {
+      "titulo": "Expulsado del sofá",
+      "texto": "Tanto recado de Clara y tanto partidillo en la plaza con Manu acabaron contigo. Pierdes el carné de Niño Cojín.",
+      "imagen": "img/final_bata_0.webp",
+      "emoji_fallback": "🚶"
+    },
+    "bata_100": {
+      "titulo": "Tapicería oficial",
+      "texto": "Te has fusionado con el sofá en bata y Chiqui ya no sabe si pasarte el aspirador o cobrarte alquiler.",
+      "imagen": "img/final_bata_100.webp",
+      "emoji_fallback": "🛋️"
+    },
+    "paciencia_0": {
+      "titulo": "Misión: a por el pan",
+      "texto": "Agotaste la paciencia de la casa. Te toca bajar a la calle a por pan… sin bata ni escolta de Juan Ripi.",
+      "imagen": "img/final_paciencia_0.webp",
+      "emoji_fallback": "🥖"
+    },
+    "paciencia_100": {
+      "titulo": "El informático oficial",
+      "texto": "Caíste demasiado bien: te toca terminar la web de tu padre, arreglar doce impresoras y la IPTV de toda la familia.",
+      "imagen": "img/final_paciencia_100.webp",
+      "emoji_fallback": "🖨️"
+    }
+  }
 }
