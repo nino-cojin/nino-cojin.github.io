@@ -10,7 +10,7 @@
   /* ------------------------------------------------------------------------
      1. CONSTANTES DE CONFIGURACIÓN
      ------------------------------------------------------------------------ */
-  const RUTA_JSON = './static/cartas.json';
+  const RUTA_JSON = '/static/cartas.json';
   const CLAVE_GUARDADO = 'reigns_carlos_save_v1';
 
   // Tiempos de la introducción cinematográfica (fáciles de ajustar)
