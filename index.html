@@ -14,218 +14,261 @@
 </head>
 
 <body>
-    <!-- Contenedor principal centrado tipo móvil (máx. 440px en escritorio) -->
-    <div class="app-shell">
+  <!-- Contenedor principal centrado tipo móvil (máx. 440px en escritorio) -->
+  <div class="app-shell">
 
-        <!-- ================================================================
+    <!-- ================================================================
+         PANTALLA 0: INTRODUCCIÓN CINEMATOGRÁFICA (intro)
+         Todas las frases y textos se leen desde meta en data/cartas.json
+         ================================================================ -->
+    <section id="view-intro" class="view view-intro" aria-label="Introducción" hidden>
+      <!-- Botón siempre visible desde el primer fotograma -->
+      <div class="intro-top">
+        <button id="btn-intro-skip" class="btn-intro-skip" type="button"></button>
+      </div>
+
+      <!-- Zona central interactiva: tocar o hacer clic avanza la secuencia -->
+      <div
+        id="intro-stage"
+        class="intro-stage"
+        role="button"
+        tabindex="0"
+        aria-label="Toca para avanzar la introducción"
+      >
+        <p id="intro-phrase" class="intro-phrase" aria-live="polite" hidden></p>
+
+        <div id="intro-title-wrap" class="intro-title-wrap" hidden>
+          <span class="intro-title-line" aria-hidden="true"></span>
+          <!-- Nota: NO es #start-title; el easter egg de 5 clics sigue solo en start -->
+          <h2 id="intro-title" class="intro-title" aria-live="polite"></h2>
+          <span class="intro-title-line" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Indicadores discretos de progreso de la secuencia -->
+      <div class="intro-bottom" aria-hidden="true">
+        <div id="intro-dots" class="intro-dots"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
          PANTALLA 1: INICIO (start)
          Todos los textos del juego llegan desde data/cartas.json
          ================================================================ -->
-        <section id="view-start" class="view view-start" aria-label="Pantalla de inicio" hidden>
-            <div class="start-top">
-                <span id="start-version" class="mono-badge" hidden></span>
-            </div>
+    <section id="view-start" class="view view-start" aria-label="Pantalla de inicio" hidden>
+      <div class="start-top">
+        <span id="start-version" class="mono-badge" hidden></span>
+      </div>
 
-            <div class="start-hero">
-                <!-- Pulsar 5 veces sobre el título activa el easter egg si existe en meta -->
-                <h1 id="start-title" class="start-title" tabindex="0"></h1>
-                <p id="start-subtitle" class="start-subtitle"></p>
+      <div class="start-hero">
+        <!-- Pulsar 5 veces sobre el título activa el easter egg si existe en meta -->
+        <h1 id="start-title" class="start-title" tabindex="0"></h1>
+        <p id="start-subtitle" class="start-subtitle"></p>
 
-                <!-- Aviso de reto cuando la URL incluye #reto=... -->
-                <div id="challenge-banner" class="challenge-banner" role="status" hidden></div>
+        <!-- Aviso de reto cuando la URL incluye #reto=... -->
+        <div id="challenge-banner" class="challenge-banner" role="status" hidden></div>
 
-                <!-- Estadísticas guardadas en localStorage -->
-                <div class="start-stats" aria-label="Tu progreso">
-                    <div id="start-record-chip" class="stat-chip" hidden>
-                        <span class="stat-label">Récord</span>
-                        <span id="start-record-value" class="stat-value mono">0</span>
-                    </div>
-                    <div class="stat-chip">
-                        <span class="stat-label">Finales</span>
-                        <span id="start-endings-value" class="stat-value mono">0/0</span>
-                    </div>
-                </div>
-            </div>
+        <!-- Estadísticas guardadas en localStorage -->
+        <div class="start-stats" aria-label="Tu progreso">
+          <div id="start-record-chip" class="stat-chip" hidden>
+            <span class="stat-label">Récord</span>
+            <span id="start-record-value" class="stat-value mono">0</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Finales</span>
+            <span id="start-endings-value" class="stat-value mono">0/0</span>
+          </div>
+        </div>
+      </div>
 
-            <div class="start-actions">
-                <button id="btn-play" class="btn btn-primary" type="button">Jugar</button>
-                <button id="btn-open-endings" class="btn btn-secondary" type="button">Finales</button>
-            </div>
-        </section>
+      <div class="start-actions">
+        <button id="btn-play" class="btn btn-primary" type="button">Jugar</button>
+        <button id="btn-open-endings" class="btn btn-secondary" type="button">Finales</button>
+        <!-- Solo visible si meta.intro tiene al menos una frase -->
+        <button id="btn-watch-intro" class="btn btn-ghost btn-watch-intro" type="button" hidden></button>
+      </div>
+    </section>
 
-        <!-- ================================================================
+    <!-- ================================================================
          PANTALLA 2: JUEGO (game)
          Cabecera fija + zona central con carta interactiva + botones
          ================================================================ -->
-        <section id="view-game" class="view view-game" aria-label="Partida en curso" hidden>
-            <!-- Cabecera fija con las 3 barras y el contador de turno -->
-            <header class="game-header">
-                <div class="header-meta">
-                    <button id="btn-game-home" class="icon-btn" type="button" aria-label="Volver al inicio"
-                        title="Volver al inicio">
-                        ←
-                    </button>
-                    <span id="turn-counter" class="mono-badge turn-counter" aria-live="polite">Turno 1</span>
-                    <!-- Espaciador invisible para mantener centrado el contador de turno -->
-                    <span class="header-spacer" aria-hidden="true"></span>
-                </div>
+    <section id="view-game" class="view view-game" aria-label="Partida en curso" hidden>
+      <!-- Cabecera fija con las 3 barras y el contador de turno -->
+      <header class="game-header">
+        <div class="header-meta">
+          <button id="btn-game-home" class="icon-btn" type="button" aria-label="Volver al inicio" title="Volver al inicio">
+            ←
+          </button>
+          <span id="turn-counter" class="mono-badge turn-counter" aria-live="polite">Turno 1</span>
+          <!-- Espaciador invisible para mantener centrado el contador de turno -->
+          <span class="header-spacer" aria-hidden="true"></span>
+        </div>
 
-                <!-- Aquí JS genera dinámicamente las 3 barras definidas en data/cartas.json -->
-                <div id="bars-container" class="bars-grid" role="group" aria-label="Estado de las barras"></div>
-            </header>
+        <!-- Aquí JS genera dinámicamente las 3 barras definidas en data/cartas.json -->
+        <div id="bars-container" class="bars-grid" role="group" aria-label="Estado de las barras"></div>
+      </header>
 
-            <!-- Zona central: personaje, pregunta y carta arrastrable -->
-            <main class="game-main">
-                <div class="character-info">
-                    <p id="card-character-name" class="character-name"></p>
-                    <p id="card-character-subtitle" class="character-subtitle"></p>
-                </div>
+      <!-- Zona central: personaje, pregunta y carta arrastrable -->
+      <main class="game-main">
+        <div class="character-info">
+          <p id="card-character-name" class="character-name"></p>
+          <p id="card-character-subtitle" class="character-subtitle"></p>
+        </div>
 
-                <p id="card-question" class="card-question"></p>
+        <p id="card-question" class="card-question"></p>
 
-                <div class="card-stage">
-                    <!-- Carta de fondo decorativa para dar sensación de mazo -->
-                    <div id="card-underlay" class="card-underlay" aria-hidden="true"></div>
+        <div class="card-stage">
+          <!-- Carta de fondo decorativa para dar sensación de mazo -->
+          <div id="card-underlay" class="card-underlay" aria-hidden="true"></div>
 
-                    <!-- Carta activa interactiva (Pointer Events) -->
-                    <div id="card-active" class="card" role="img" aria-label="Carta del personaje actual">
-                        <!-- Aquí se inserta la imagen 1:1 o el bloque de respaldo (color + emoji) -->
-                        <div id="card-media" class="card-media"></div>
+          <!-- Carta activa interactiva (Pointer Events) -->
+          <div
+            id="card-active"
+            class="card"
+            role="img"
+            aria-label="Carta del personaje actual"
+          >
+            <!-- Aquí se inserta la imagen 1:1 o el bloque de respaldo (color + emoji) -->
+            <div id="card-media" class="card-media"></div>
 
-                        <!-- Etiqueta inclinada que aparece al arrastrar o hacer hover en botones -->
-                        <div id="card-choice-overlay" class="card-choice-overlay" aria-hidden="true">
-                            <span id="card-choice-text" class="card-choice-text"></span>
-                        </div>
-                    </div>
-                </div>
-            </main>
-
-            <!-- Pie de controles: dos botones grandes cómodos para el pulgar -->
-            <footer class="game-footer">
-                <button id="btn-choice-left" class="btn btn-choice" type="button">
-                    <span class="choice-arrow" aria-hidden="true">←</span>
-                    <span id="btn-left-text" class="choice-text"></span>
-                </button>
-                <button id="btn-choice-right" class="btn btn-choice" type="button">
-                    <span id="btn-right-text" class="choice-text"></span>
-                    <span class="choice-arrow" aria-hidden="true">→</span>
-                </button>
-            </footer>
-
-            <!-- Aviso flotante breve cuando una opción tiene "feedback" -->
-            <div id="feedback-overlay" class="feedback-overlay" role="button" tabindex="0" aria-live="assertive"
-                aria-label="Cerrar mensaje y continuar" hidden>
-                <div class="feedback-card">
-                    <p id="feedback-text" class="feedback-text"></p>
-                    <span class="feedback-hint mono">toca para continuar</span>
-                </div>
+            <!-- Etiqueta inclinada que aparece al arrastrar o hacer hover en botones -->
+            <div id="card-choice-overlay" class="card-choice-overlay" aria-hidden="true">
+              <span id="card-choice-text" class="card-choice-text"></span>
             </div>
-        </section>
+          </div>
+        </div>
+      </main>
 
-        <!-- ================================================================
+      <!-- Pie de controles: dos botones grandes cómodos para el pulgar -->
+      <footer class="game-footer">
+        <button id="btn-choice-left" class="btn btn-choice" type="button">
+          <span class="choice-arrow" aria-hidden="true">←</span>
+          <span id="btn-left-text" class="choice-text"></span>
+        </button>
+        <button id="btn-choice-right" class="btn btn-choice" type="button">
+          <span id="btn-right-text" class="choice-text"></span>
+          <span class="choice-arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+
+      <!-- Aviso flotante breve cuando una opción tiene "feedback" -->
+      <div
+        id="feedback-overlay"
+        class="feedback-overlay"
+        role="button"
+        tabindex="0"
+        aria-live="assertive"
+        aria-label="Cerrar mensaje y continuar"
+        hidden
+      >
+        <div class="feedback-card">
+          <p id="feedback-text" class="feedback-text"></p>
+          <span class="feedback-hint mono">toca para continuar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
          PANTALLA 3: FINAL / GAME OVER (gameover)
          ================================================================ -->
-        <section id="view-gameover" class="view view-gameover" aria-label="Final de la partida" hidden>
-            <div class="gameover-card">
-                <span id="gameover-badge" class="mono-badge"></span>
+    <section id="view-gameover" class="view view-gameover" aria-label="Final de la partida" hidden>
+      <div class="gameover-card">
+        <span id="gameover-badge" class="mono-badge"></span>
 
-                <div id="gameover-media" class="gameover-media"></div>
+        <div id="gameover-media" class="gameover-media"></div>
 
-                <h2 id="gameover-title" class="gameover-title"></h2>
-                <p id="gameover-text" class="gameover-text"></p>
+        <h2 id="gameover-title" class="gameover-title"></h2>
+        <p id="gameover-text" class="gameover-text"></p>
 
-                <div class="gameover-stats">
-                    <div class="stat-chip">
-                        <span class="stat-label">Sobrevividos</span>
-                        <span id="gameover-turns" class="stat-value mono">0 turnos</span>
-                    </div>
-                    <span id="gameover-new-record" class="record-badge mono" hidden>¡Nuevo récord!</span>
-                </div>
-            </div>
+        <div class="gameover-stats">
+          <div class="stat-chip">
+            <span class="stat-label">Sobrevividos</span>
+            <span id="gameover-turns" class="stat-value mono">0 turnos</span>
+          </div>
+          <span id="gameover-new-record" class="record-badge mono" hidden>¡Nuevo récord!</span>
+        </div>
+      </div>
 
-            <div class="gameover-actions">
-                <button id="btn-retry" class="btn btn-primary" type="button">Jugar otra vez</button>
-                <button id="btn-share" class="btn btn-secondary" type="button">Compartir reto</button>
-                <button id="btn-gameover-endings" class="btn btn-ghost" type="button">Ver finales</button>
-            </div>
-        </section>
+      <div class="gameover-actions">
+        <button id="btn-retry" class="btn btn-primary" type="button">Jugar otra vez</button>
+        <button id="btn-share" class="btn btn-secondary" type="button">Compartir reto</button>
+        <button id="btn-gameover-endings" class="btn btn-ghost" type="button">Ver finales</button>
+      </div>
+    </section>
 
-        <!-- ================================================================
+    <!-- ================================================================
          PANTALLA 4: GALERÍA DE FINALES (endings)
          ================================================================ -->
-        <section id="view-endings" class="view view-endings" aria-label="Galería de finales" hidden>
-            <header class="endings-header">
-                <button id="btn-endings-back" class="icon-btn" type="button" aria-label="Volver">
-                    ←
-                </button>
-                <div class="endings-title-wrap">
-                    <h2 class="endings-title">Finales</h2>
-                    <span id="endings-progress" class="mono-badge">0/0</span>
-                </div>
-                <span class="header-spacer" aria-hidden="true"></span>
-            </header>
+    <section id="view-endings" class="view view-endings" aria-label="Galería de finales" hidden>
+      <header class="endings-header">
+        <button id="btn-endings-back" class="icon-btn" type="button" aria-label="Volver">
+          ←
+        </button>
+        <div class="endings-title-wrap">
+          <h2 class="endings-title">Finales</h2>
+          <span id="endings-progress" class="mono-badge">0/0</span>
+        </div>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
 
-            <div id="endings-grid" class="endings-grid"></div>
+      <div id="endings-grid" class="endings-grid"></div>
 
-            <footer class="endings-footer">
-                <button id="btn-reset-progress" class="btn btn-danger-ghost" type="button">
-                    Reiniciar progreso
-                </button>
-            </footer>
-        </section>
+      <footer class="endings-footer">
+        <button id="btn-reset-progress" class="btn btn-danger-ghost" type="button">
+          Reiniciar progreso
+        </button>
+      </footer>
+    </section>
 
-        <!-- ================================================================
+    <!-- ================================================================
          PANTALLA 5: ERROR DE CARGA (error)
          Solo visible si falla la carga o validación crítica de cartas.json
          ================================================================ -->
-        <section id="view-error" class="view view-error" aria-label="Error de carga" hidden>
-            <div class="error-card">
-                <span class="mono-badge error-badge">ERROR JSON</span>
-                <h2 class="error-title">No se pudo cargar el juego</h2>
-                <p id="error-message" class="error-message"></p>
-                <div class="error-help">
-                    <p>
-                        Si has abierto <code>index.html</code> con doble clic (<code>file://</code>),
-                        el navegador bloquea <code>fetch()</code> por seguridad.
-                    </p>
-                    <p>
-                        Ábrelo con un servidor local HTTP (por ejemplo <code>Live Server</code> en VS Code
-                        o <code>python3 -m http.server</code>) o súbelo a GitHub Pages.
-                    </p>
-                </div>
-                <button id="btn-reload" class="btn btn-primary" type="button">Reintentar</button>
-            </div>
-        </section>
+    <section id="view-error" class="view view-error" aria-label="Error de carga" hidden>
+      <div class="error-card">
+        <span class="mono-badge error-badge">ERROR JSON</span>
+        <h2 class="error-title">No se pudo cargar el juego</h2>
+        <p id="error-message" class="error-message"></p>
+        <div class="error-help">
+          <p>
+            Si has abierto <code>index.html</code> con doble clic (<code>file://</code>),
+            el navegador bloquea <code>fetch()</code> por seguridad.
+          </p>
+          <p>
+            Ábrelo con un servidor local HTTP (por ejemplo <code>Live Server</code> en VS Code
+            o <code>python3 -m http.server</code>) o súbelo a GitHub Pages.
+          </p>
+        </div>
+        <button id="btn-reload" class="btn btn-primary" type="button">Reintentar</button>
+      </div>
+    </section>
 
-        <!-- ================================================================
+    <!-- ================================================================
          MODALES ACCESIBLES (detalle de final y confirmación de reinicio)
          ================================================================ -->
-        <div id="modal-ending" class="modal-backdrop" role="dialog" aria-modal="true"
-            aria-labelledby="modal-ending-title" hidden>
-            <div class="modal-box">
-                <div id="modal-ending-media" class="modal-ending-media"></div>
-                <h3 id="modal-ending-title" class="modal-title"></h3>
-                <p id="modal-ending-text" class="modal-text"></p>
-                <button id="btn-modal-ending-close" class="btn btn-secondary" type="button">Cerrar</button>
-            </div>
-        </div>
-
-        <div id="modal-confirm-reset" class="modal-backdrop" role="dialog" aria-modal="true"
-            aria-labelledby="modal-reset-title" hidden>
-            <div class="modal-box">
-                <h3 id="modal-reset-title" class="modal-title">¿Reiniciar progreso?</h3>
-                <p class="modal-text">Se borrarán tu récord de turnos y todos los finales desbloqueados en este
-                    navegador.</p>
-                <div class="modal-actions">
-                    <button id="btn-cancel-reset" class="btn btn-secondary" type="button">Cancelar</button>
-                    <button id="btn-confirm-reset" class="btn btn-danger" type="button">Sí, borrar</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Aviso temporal no bloqueante ("Enlace copiado", easter egg, etc.) -->
-        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="modal-ending" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-ending-title" hidden>
+      <div class="modal-box">
+        <div id="modal-ending-media" class="modal-ending-media"></div>
+        <h3 id="modal-ending-title" class="modal-title"></h3>
+        <p id="modal-ending-text" class="modal-text"></p>
+        <button id="btn-modal-ending-close" class="btn btn-secondary" type="button">Cerrar</button>
+      </div>
     </div>
-</body>
 
+    <div id="modal-confirm-reset" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title" hidden>
+      <div class="modal-box">
+        <h3 id="modal-reset-title" class="modal-title">¿Reiniciar progreso?</h3>
+        <p class="modal-text">Se borrarán tu récord de turnos y todos los finales desbloqueados en este navegador.</p>
+        <div class="modal-actions">
+          <button id="btn-cancel-reset" class="btn btn-secondary" type="button">Cancelar</button>
+          <button id="btn-confirm-reset" class="btn btn-danger" type="button">Sí, borrar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aviso temporal no bloqueante ("Enlace copiado", easter egg, etc.) -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
 </html>
