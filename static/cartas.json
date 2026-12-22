@@ -1,0 +1,153 @@
+{
+    "meta": {
+        "titulo": "El Niño Cojín",
+        "subtitulo": "Sobrevive a la Navidad sin quitarte la bata",
+        "version": "v1.0",
+        "boton_jugar": "Entrar al sofá",
+        "easter_egg": "Encontraste el cojín oculto. Feliz amigo invisible, Carlos."
+    },
+    "barras": [
+        {
+            "id": "cunadismo",
+            "nombre": "Cuñadismo",
+            "icono": "😎",
+            "imagen": "static/img/icono_cunadismo.webp",
+            "valor_inicial": 50
+        },
+        {
+            "id": "bata",
+            "nombre": "Energía de Bata",
+            "icono": "🛋️",
+            "imagen": "static/img/icono_bata.webp",
+            "valor_inicial": 50
+        },
+        {
+            "id": "paciencia",
+            "nombre": "Paciencia Familiar",
+            "icono": "🧘",
+            "imagen": "static/img/icono_paciencia.webp",
+            "valor_inicial": 50
+        }
+    ],
+    "personajes": {
+        "madre": {
+            "nombre": "Tu madre",
+            "subtitulo": "Administradora del sistema",
+            "imagen": "static/img/madre.webp",
+            "emoji_fallback": "👩",
+            "color": "#e07a5f"
+        },
+        "tio": {
+            "nombre": "Tío experto",
+            "subtitulo": "Ingeniero de barra de bar",
+            "imagen": "static/img/tio.webp",
+            "emoji_fallback": "🧔",
+            "color": "#3d85c6"
+        }
+    },
+    "cartas": [
+        {
+            "id": "poner_mesa",
+            "personaje": "madre",
+            "pregunta": "Carlos, levántate un momento a poner la mesa.",
+            "en_mazo": true,
+            "izq": {
+                "texto": "Ahora voy",
+                "operacion": {
+                    "bata": -20,
+                    "paciencia": 15
+                }
+            },
+            "drcha": {
+                "texto": "Estoy compilando",
+                "operacion": {
+                    "cunadismo": 15,
+                    "bata": 10,
+                    "paciencia": -20
+                },
+                "feedback": "Nadie en la cocina se ha creído que estés compilando."
+            }
+        },
+        {
+            "id": "web_amazon_1",
+            "personaje": "tio",
+            "pregunta": "Esto de las páginas web es fácil, ¿no? En un rato te haces otro Amazon.",
+            "en_mazo": true,
+            "izq": {
+                "texto": "Con dos <div> lo hago",
+                "operacion": {
+                    "cunadismo": 20,
+                    "paciencia": 10
+                },
+                "siguiente": "web_amazon_2",
+                "retraso": 2
+            },
+            "drcha": {
+                "texto": "Lleva mucho trabajo",
+                "operacion": {
+                    "cunadismo": -15,
+                    "bata": -10
+                }
+            }
+        },
+        {
+            "id": "web_amazon_2",
+            "personaje": "tio",
+            "pregunta": "Oye, ¿qué pasa con mi Amazon? Me dijiste que eran dos líneas.",
+            "en_mazo": false,
+            "izq": {
+                "texto": "Es cosa de servidores",
+                "operacion": {
+                    "cunadismo": 20,
+                    "paciencia": -15
+                }
+            },
+            "drcha": {
+                "texto": "Dame 50 € de hosting",
+                "operacion": {
+                    "cunadismo": 10,
+                    "bata": 10,
+                    "paciencia": -20
+                }
+            }
+        }
+    ],
+    "finales": {
+        "cunadismo_0": {
+            "titulo": "Desterrado de la sobremesa",
+            "texto": "Te quedaste sin argumentos y acabaste sentado en la mesa de los niños.",
+            "imagen": "img/final_cunadismo_0.webp",
+            "emoji_fallback": "🍼"
+        },
+        "cunadismo_100": {
+            "titulo": "Cortocircuito de barra de bar",
+            "texto": "Intentaste optimizar el horno con JavaScript y saltó la luz de toda la calle.",
+            "imagen": "img/final_cunadismo_100.webp",
+            "emoji_fallback": "⚡"
+        },
+        "bata_0": {
+            "titulo": "Expulsado del sofá",
+            "texto": "Has caminado demasiado. Pierdes oficialmente el carné de Niño Cojín.",
+            "imagen": "img/final_bata_0.webp",
+            "emoji_fallback": "🚶"
+        },
+        "bata_100": {
+            "titulo": "Tapicería oficial",
+            "texto": "Te has fusionado con el sofá y ya figuras en el catálogo de muebles.",
+            "imagen": "img/final_bata_100.webp",
+            "emoji_fallback": "🛋️"
+        },
+        "paciencia_0": {
+            "titulo": "Misión: a por el pan",
+            "texto": "Agotaste la paciencia familiar. Te toca bajar a la calle… y sin bata.",
+            "imagen": "img/final_paciencia_0.webp",
+            "emoji_fallback": "🥖"
+        },
+        "paciencia_100": {
+            "titulo": "El informático oficial",
+            "texto": "Caíste demasiado bien: te toca arreglar la impresora y el router de todos los tíos.",
+            "imagen": "img/final_paciencia_100.webp",
+            "emoji_fallback": "🖨️"
+        }
+    }
+}
