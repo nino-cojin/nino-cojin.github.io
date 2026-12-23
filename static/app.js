@@ -14,7 +14,7 @@
   const CLAVE_GUARDADO = 'reigns_carlos_save_v1';
 
   // Tiempos de la introducción cinematográfica (fáciles de ajustar)
-  const DURACION_INTRO_FRASE_MS = 2000;          // Duración base por frase (~2 s)
+  const DURACION_INTRO_FRASE_MS = 2500;          // Duración base por frase (~2 s)
   const DURACION_INTRO_EXTRA_CARACTER_MS = 22;   // Extra breve por carácter a partir de 40
   const DURACION_INTRO_MAX_EXTRA_MS = 1800;      // Límite máximo de tiempo extra
   const DURACION_INTRO_TITULO_MS = 2200;         // Pausa en la revelación final del título
