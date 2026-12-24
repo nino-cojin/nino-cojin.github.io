@@ -54,7 +54,7 @@
         "chiqui": {
             "nombre": "María Jesús (Chiqui)",
             "subtitulo": "La jefa de la casa",
-            "imagen": "/static/img/chiqui.webp",
+            "imagen": "/static/img/chiqui.png",
             "emoji_fallback": "",
             "color": "#d95d39"
         },
