@@ -15,7 +15,10 @@
             "Él es..."
         ],
         "texto_skip": "Saltar intro",
-        "boton_ver_intro": "Ver intro"
+        "boton_ver_intro": "Ver intro",
+        "imagen_portada": "/static/img/carlos.webp",
+        "emoji_portada": "🛋️",
+        "color_portada": "#38bdf8"
     },
     "barras": [
         {
