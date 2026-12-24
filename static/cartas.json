@@ -47,105 +47,105 @@
         "manuel_jesus": {
             "nombre": "Manuel Jesús",
             "subtitulo": "Padre y artista de iconos",
-            "imagen": "img/manuel_jesus.webp",
+            "imagen": "/static/img/manuel_jesus.webp",
             "emoji_fallback": "🎨",
             "color": "#9e4b2e"
         },
         "chiqui": {
             "nombre": "María Jesús (Chiqui)",
             "subtitulo": "La jefa de la casa",
-            "imagen": "img/chiqui.webp",
+            "imagen": "/static/img/chiqui.webp",
             "emoji_fallback": "👑",
             "color": "#d95d39"
         },
         "roberto": {
             "nombre": "Roberto",
             "subtitulo": "Cuñado informático",
-            "imagen": "img/roberto.webp",
+            "imagen": "/static/img/roberto.webp",
             "emoji_fallback": "💻",
             "color": "#2563eb"
         },
         "alma": {
             "nombre": "Alma",
             "subtitulo": "Sobrina · Comando Nerf",
-            "imagen": "img/alma.webp",
+            "imagen": "/static/img/alma.webp",
             "emoji_fallback": "🔫",
             "color": "#e85d9e"
         },
         "rodrigo": {
             "nombre": "Rodrigo",
             "subtitulo": "Sobrino en fase beta",
-            "imagen": "img/rodrigo.webp",
+            "imagen": "/static/img/rodrigo.webp",
             "emoji_fallback": "🐣",
             "color": "#9b72cf"
         },
         "clara": {
             "nombre": "Clara",
             "subtitulo": "Segunda al mando",
-            "imagen": "img/clara.webp",
+            "imagen": "/static/img/clara.webp",
             "emoji_fallback": "📋",
             "color": "#d97706"
         },
         "cristina": {
             "nombre": "Cristina",
             "subtitulo": "Francotiradora irónica",
-            "imagen": "img/cristina.webp",
+            "imagen": "/static/img/cristina.webp",
             "emoji_fallback": "😏",
             "color": "#7c3aed"
         },
         "edel": {
             "nombre": "Edel",
             "subtitulo": "Directora de roneo",
-            "imagen": "img/edel.webp",
+            "imagen": "/static/img/edel.webp",
             "emoji_fallback": "💃",
             "color": "#c0264c"
         },
         "manu": {
             "nombre": "Manu",
             "subtitulo": "Zipi del sofá y la plaza",
-            "imagen": "img/manu.webp",
+            "imagen": "/static/img/manu.webp",
             "emoji_fallback": "⚽",
             "color": "#16a34a"
         },
         "gines": {
             "nombre": "Ginés",
             "subtitulo": "Cuñado de La Isla",
-            "imagen": "img/gines.webp",
+            "imagen": "/static/img/gines.webp",
             "emoji_fallback": "🌉",
             "color": "#0284c7"
         },
         "borja": {
             "nombre": "Borja",
             "subtitulo": "Cuñado Scout",
-            "imagen": "img/borja.webp",
+            "imagen": "/static/img/borja.webp",
             "emoji_fallback": "⚜️",
             "color": "#2d6a4f"
         },
         "carlos_fuertecito": {
             "nombre": "Carlos Fuertecito",
             "subtitulo": "Párroco de hierro",
-            "imagen": "img/carlos_fuertecito.webp",
+            "imagen": "/static/img/carlos_fuertecito.webp",
             "emoji_fallback": "💪",
             "color": "#7f1d1d"
         },
         "ismael": {
             "nombre": "Ismael",
             "subtitulo": "Vicario de humor seco",
-            "imagen": "img/ismael.webp",
+            "imagen": "/static/img/ismael.webp",
             "emoji_fallback": "🦒",
             "color": "#475569"
         },
         "juan_ripi": {
             "nombre": "Juan Ripi",
             "subtitulo": "Escolta y peluquero oficial",
-            "imagen": "img/juan_ripi.webp",
+            "imagen": "/static/img/juan_ripi.webp",
             "emoji_fallback": "✂️",
             "color": "#0f766e"
         },
         "dani": {
             "nombre": "Dani",
             "subtitulo": "El primo con tijeras",
-            "imagen": "img/dani.webp",
+            "imagen": "/static/img/dani.webp",
             "emoji_fallback": "💈",
             "color": "#b45309"
         }
